@@ -21,89 +21,95 @@
     "ghi_chu": "Màu mặc định của mẫu Ice Quartz. Có thể để nguyên."
   },
   "profile": {
-    "trang_thai": "Hồ sơ tinh thể · Đã xác thực",
-    "avatar_chu_cai": "NK",
+    "trang_thai": "Backend Developer · Hồ sơ dự án",
+    "avatar_chu_cai": "ND",
     "avatar_url": "",
-    "ho_ten": "Nguyễn Minh Khang",
-    "chuc_danh": "Frontend Architect · Tối giản & chính xác",
-    "gioi_thieu": "Theo đuổi giao diện trong suốt như pha lê: nhanh, rõ và không một chi tiết thừa. Xây design system và frontend cho các sản phẩm tài chính nơi độ tin cậy là tất cả.",
-    "email": "hello@example.dev",
+    "ho_ten": "Vy Nhật Duy",
+    "chuc_danh": "Backend Developer · .NET & System Architecture",
+    "gioi_thieu": "Tập trung phát triển hệ thống backend và nền tảng phần mềm với .NET, Clean Architecture, Domain-Driven Design và kiến trúc hướng dịch vụ. Có kinh nghiệm thiết kế API, cơ sở dữ liệu, xử lý nghiệp vụ, tích hợp các dịch vụ hạ tầng và triển khai ứng dụng bằng Docker/Docker Compose. Quan tâm đến tính maintainable, khả năng mở rộng, độ tin cậy và quy trình kiểm thử – triển khai thực tế.",
+    "email": "",
     "nut_lien_he": {
       "nhan": "Liên hệ hợp tác",
-      "lien_ket": "mailto:hello@example.dev"
+      "lien_ket": ""
     }
   },
   "skills": [
     {
-      "ten": "React / Next.js",
+      "ten": ".NET / C#",
       "noi_bat": true
     },
     {
-      "ten": "Design System",
+      "ten": "Clean Architecture / DDD",
       "noi_bat": false
     },
     {
-      "ten": "TypeScript",
+      "ten": "Microservices / REST API",
       "noi_bat": false
     },
     {
-      "ten": "Accessibility",
+      "ten": "MySQL / Redis",
       "noi_bat": false
     },
     {
-      "ten": "Web Performance",
+      "ten": "Docker / Docker Compose",
       "noi_bat": false
     }
   ],
   "stats": [
     {
-      "gia_tri": "98+",
-      "nhan": "Điểm Lighthouse TB"
+      "gia_tri": ".NET 8/9",
+      "nhan": "Nền tảng phát triển chính"
     },
     {
-      "gia_tri": "120+",
-      "nhan": "Component hệ thống"
+      "gia_tri": "13",
+      "nhan": "Service trong hệ thống B2C"
     },
     {
-      "gia_tri": "6+",
-      "nhan": "Năm kinh nghiệm"
+      "gia_tri": "15",
+      "nhan": "Module trong nền tảng LMS"
     },
     {
-      "gia_tri": "AA",
-      "nhan": "Chuẩn truy cập WCAG"
+      "gia_tri": "20",
+      "nhan": "Người chơi mỗi trận game MOBA BR"
     }
   ],
   "projects": [
     {
-      "icon": "💎",
-      "ten": "Crystal UI Kit",
-      "mo_ta": "Design system 120+ component dùng chung cho 6 sản phẩm fintech, thời gian dựng màn hình mới giảm 55%.",
+      "icon": "🎓",
+      "ten": "LMS – Learning Management System",
+      "mo_ta": "Nền tảng quản lý học tập xây dựng theo kiến trúc Modular Monolith trên .NET 9. Hệ thống được chia thành 15 module nghiệp vụ, sử dụng Clean Architecture, hợp đồng Contracts giữa các module, MySQL/SQLite và định hướng triển khai bằng Docker.",
       "cong_nghe": [
-        "REACT",
-        "STORYBOOK",
-        "RADIX"
+        ".NET 9",
+        "C#",
+        "Blazor",
+        "MySQL",
+        "Docker"
       ],
       "lien_ket": ""
     },
     {
-      "icon": "🏦",
-      "ten": "FrostBank App",
-      "mo_ta": "Ứng dụng ngân hàng số đạt 98 điểm Lighthouse, mở app trong 0,8 giây trên máy Android tầm trung.",
+      "icon": "🛒",
+      "ten": "Salamass – B2C E-commerce Platform",
+      "mo_ta": "Hệ thống thương mại điện tử theo kiến trúc microservices với 13 service bao gồm API Gateway, Auth, User, Product, Order, Payment, Shipment và các dịch vụ hỗ trợ. Thiết kế theo Clean Architecture và DDD, sử dụng YARP Gateway, Redis, MySQL, Docker; có các luồng nghiệp vụ đơn hàng, thanh toán, vận chuyển và xử lý sự cố.",
       "cong_nghe": [
-        "NEXT.JS",
-        "PWA",
-        "TYPESCRIPT"
+        ".NET 8",
+        "Microservices",
+        "YARP",
+        "MySQL",
+        "Redis",
+        "Docker"
       ],
       "lien_ket": ""
     },
     {
-      "icon": "📈",
-      "ten": "ClearChart",
-      "mo_ta": "Thư viện biểu đồ tài chính render 500k điểm dữ liệu vẫn mượt 60fps nhờ canvas và downsampling thông minh.",
+      "icon": "🎮",
+      "ten": "Hybrid Battle Royale MOBA",
+      "mo_ta": "Thiết kế gameplay và kiến trúc cho game mobile kết hợp MOBA với Battle Royale. Định hướng trận đấu 20 người, hỗ trợ Solo và Squad, chiến đấu hybrid, trang bị ghép từ mảnh nguyên liệu, khu vực tài nguyên và cơ chế hồi sinh/thoát giao tranh đã được xác lập ở mức gameplay baseline.",
       "cong_nghe": [
-        "CANVAS",
-        "D3",
-        "WORKER"
+        "Game Design",
+        "Unity (định hướng)",
+        "Gameplay Architecture",
+        "Multiplayer Design"
       ],
       "lien_ket": ""
     }
@@ -112,7 +118,7 @@
     "github": "",
     "linkedin": "",
     "website": "",
-    "dia_diem": "",
-    "ghi_chu": "Phần tùy chọn, không hiển thị mặc định trên mẫu HOLO-09. Điền nếu bạn muốn mình gắn thêm vào bản portfolio thật."
+    "dia_diem": "Việt Nam",
+    "ghi_chu": "Email, GitHub, LinkedIn và website chưa được cung cấp nên đang để trống. Dự án Hybrid Battle Royale MOBA là thiết kế gameplay/kiến trúc; không được mô tả như sản phẩm đã phát hành. Các số liệu thống kê trong portfolio được lấy từ quy mô dự án đã trao đổi."
   }
 }

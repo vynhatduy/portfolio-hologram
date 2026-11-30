@@ -1,0 +1,124 @@
+{
+  "_meta": {
+    "template_id": "HOLO-09",
+    "template_name": "Ice Quartz",
+    "template_style": "Pha lê băng trắng xanh, tối giản và sang trọng",
+    "version": "1.0",
+    "nganh": "Lập trình viên / Developer",
+    "huong_dan": [
+      "Đây là file mẫu của portfolio HOLO-09 Ice Quartz. Bạn chỉ cần thay nội dung mẫu bên dưới bằng thông tin thật của mình, giữ nguyên tên các trường (key).",
+      "Các giá trị hiện tại là dữ liệu mẫu đang hiển thị trên mẫu số 9 (hồ sơ mẫu Nguyễn Minh Khang) để bạn thấy đúng định dạng cần điền.",
+      "Trường nào không dùng, để chuỗi rỗng \"\" hoặc xóa cả dòng của trường đó.",
+      "Mảng skills: giữ tối đa 5 kỹ năng như mẫu; kỹ năng đầu tiên có \"noi_bat\": true sẽ được làm nổi bật.",
+      "Mảng stats: giữ đúng 4 chỉ số như mẫu.",
+      "Mảng projects: giữ đúng 3 dự án như mẫu; mỗi dự án gồm icon, ten, mo_ta và cong_nghe (danh sách công nghệ).",
+      "Điền xong, gửi lại file này để mình thay vào mẫu HOLO-09 và xuất bản portfolio thật cho bạn."
+    ]
+  },
+  "theme": {
+    "mau_chinh": "#e0f2fe",
+    "mau_phu": "#38bdf8",
+    "ghi_chu": "Màu mặc định của mẫu Ice Quartz. Có thể để nguyên."
+  },
+  "profile": {
+    "trang_thai": "Backend Developer · Hồ sơ dự án",
+    "avatar_chu_cai": "ND",
+    "avatar_url": "",
+    "ho_ten": "Vy Nhật Duy",
+    "chuc_danh": "Backend Developer · .NET & System Architecture",
+    "gioi_thieu": "Tập trung phát triển hệ thống backend và nền tảng phần mềm với .NET, Clean Architecture, Domain-Driven Design và kiến trúc hướng dịch vụ. Có kinh nghiệm thiết kế API, cơ sở dữ liệu, xử lý nghiệp vụ, tích hợp các dịch vụ hạ tầng và triển khai ứng dụng bằng Docker/Docker Compose. Quan tâm đến tính maintainable, khả năng mở rộng, độ tin cậy và quy trình kiểm thử – triển khai thực tế.",
+    "email": "",
+    "nut_lien_he": {
+      "nhan": "Liên hệ hợp tác",
+      "lien_ket": ""
+    }
+  },
+  "skills": [
+    {
+      "ten": ".NET / C#",
+      "noi_bat": true
+    },
+    {
+      "ten": "Clean Architecture / DDD",
+      "noi_bat": false
+    },
+    {
+      "ten": "Microservices / REST API",
+      "noi_bat": false
+    },
+    {
+      "ten": "MySQL / Redis",
+      "noi_bat": false
+    },
+    {
+      "ten": "Docker / Docker Compose",
+      "noi_bat": false
+    }
+  ],
+  "stats": [
+    {
+      "gia_tri": ".NET 8/9",
+      "nhan": "Nền tảng phát triển chính"
+    },
+    {
+      "gia_tri": "13",
+      "nhan": "Service trong hệ thống B2C"
+    },
+    {
+      "gia_tri": "15",
+      "nhan": "Module trong nền tảng LMS"
+    },
+    {
+      "gia_tri": "20",
+      "nhan": "Người chơi mỗi trận game MOBA BR"
+    }
+  ],
+  "projects": [
+    {
+      "icon": "🎓",
+      "ten": "LMS – Learning Management System",
+      "mo_ta": "Nền tảng quản lý học tập xây dựng theo kiến trúc Modular Monolith trên .NET 9. Hệ thống được chia thành 15 module nghiệp vụ, sử dụng Clean Architecture, hợp đồng Contracts giữa các module, MySQL/SQLite và định hướng triển khai bằng Docker.",
+      "cong_nghe": [
+        ".NET 9",
+        "C#",
+        "Blazor",
+        "MySQL",
+        "Docker"
+      ],
+      "lien_ket": ""
+    },
+    {
+      "icon": "🛒",
+      "ten": "Salamass – B2C E-commerce Platform",
+      "mo_ta": "Hệ thống thương mại điện tử theo kiến trúc microservices với 13 service bao gồm API Gateway, Auth, User, Product, Order, Payment, Shipment và các dịch vụ hỗ trợ. Thiết kế theo Clean Architecture và DDD, sử dụng YARP Gateway, Redis, MySQL, Docker; có các luồng nghiệp vụ đơn hàng, thanh toán, vận chuyển và xử lý sự cố.",
+      "cong_nghe": [
+        ".NET 8",
+        "Microservices",
+        "YARP",
+        "MySQL",
+        "Redis",
+        "Docker"
+      ],
+      "lien_ket": ""
+    },
+    {
+      "icon": "🎮",
+      "ten": "Hybrid Battle Royale MOBA",
+      "mo_ta": "Thiết kế gameplay và kiến trúc cho game mobile kết hợp MOBA với Battle Royale. Định hướng trận đấu 20 người, hỗ trợ Solo và Squad, chiến đấu hybrid, trang bị ghép từ mảnh nguyên liệu, khu vực tài nguyên và cơ chế hồi sinh/thoát giao tranh đã được xác lập ở mức gameplay baseline.",
+      "cong_nghe": [
+        "Game Design",
+        "Unity (định hướng)",
+        "Gameplay Architecture",
+        "Multiplayer Design"
+      ],
+      "lien_ket": ""
+    }
+  ],
+  "links_tuy_chon": {
+    "github": "",
+    "linkedin": "",
+    "website": "",
+    "dia_diem": "Việt Nam",
+    "ghi_chu": "Email, GitHub, LinkedIn và website chưa được cung cấp nên đang để trống. Dự án Hybrid Battle Royale MOBA là thiết kế gameplay/kiến trúc; không được mô tả như sản phẩm đã phát hành. Các số liệu thống kê trong portfolio được lấy từ quy mô dự án đã trao đổi."
+  }
+}
