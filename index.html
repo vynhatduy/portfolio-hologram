@@ -5,83 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Portfolio Hologram — 10 Mẫu cho Developer</title>
+<title>Vy Nhật Duy — Backend Developer · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#04060b; --bg2:#070b14; --panel:#0a101d; --line:rgba(148,197,255,.16);
-    --text:#eaf2ff; --muted:#93a4bd; --cyan:#22d3ee;
+    --bg:#04060b;
+    --line:rgba(148,197,255,.16);
+    --text:#eaf2ff;
+    --muted:#93a4bd;
+    --ice:#e0f2fe;
+    --ice2:#38bdf8;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden}
   button{font-family:inherit;min-height:44px;cursor:pointer}
-  ::selection{background:#22d3ee;color:#03131a}
+  ::selection{background:var(--ice2);color:#03131a}
 
   /* ambient background */
   .bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;
     background:
-      radial-gradient(700px 380px at 15% -5%, rgba(34,211,238,.13), transparent 60%),
-      radial-gradient(700px 420px at 90% 0%, rgba(52,211,153,.08), transparent 60%),
-      radial-gradient(900px 600px at 50% 110%, rgba(251,113,133,.07), transparent 60%);
+      radial-gradient(700px 380px at 15% -5%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(700px 420px at 90% 0%, rgba(224,242,254,.06), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(56,189,248,.06), transparent 60%);
   }
   .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
     background-image:linear-gradient(rgba(120,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.05) 1px,transparent 1px);
     background-size:44px 44px;
     mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
   }
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 18px 64px}
-
-  /* ---------- header ---------- */
-  header.top{padding:18px 0 6px}
-  .sysline{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--cyan);display:flex;align-items:center;gap:10px;text-transform:uppercase}
-  .sysline::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:blink 1.6s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  h1{font-size:clamp(30px,5.4vw,54px);line-height:1.04;margin:14px 0 12px;font-weight:900;letter-spacing:-.02em;max-width:820px}
-  h1 .thin{font-weight:400;color:var(--muted)}
-  h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.55)}
-  .lead{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:680px;margin:0}
-  .lead b{color:var(--text)}
-
-  /* ---------- switcher ---------- */
-  .switcher{margin:28px 0 8px}
-  .switcher-label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-  .tab{position:relative;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;color:var(--text);transition:.25s;overflow:hidden}
-  .tab::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c);opacity:0;transition:.25s}
-  .tab:hover{border-color:var(--c);transform:translateY(-2px)}
-  .tab.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%, transparent);box-shadow:0 0 0 1px var(--c),0 12px 34px -14px var(--c)}
-  .tab.active::after{opacity:1}
-  .tab .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--c);letter-spacing:.14em;font-weight:700}
-  .tab .nm{display:block;font-weight:800;font-size:14.5px;margin:5px 0 3px;line-height:1.25}
-  .tab .ds{display:block;font-size:11.5px;color:var(--muted);line-height:1.4}
-  .navrow{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
-  .navbtn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 18px;font-weight:700;font-size:13.5px;transition:.2s}
-  .navbtn:hover{border-color:var(--cyan);color:var(--cyan)}
-  .counter{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.15em;margin-left:auto}
-  .counter b{color:var(--text);font-size:15px}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 18px 48px}
 
   /* ---------- stage / projector ---------- */
-  .stage{margin-top:22px;perspective:1400px}
-  .beam{height:26px;margin:0 auto;width:min(680px,86%);background:linear-gradient(180deg,transparent,var(--beam,rgba(34,211,238,.20)));clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);filter:blur(1px);opacity:.8}
+  .stage{margin-top:10px;perspective:1400px}
+  .beam{height:26px;margin:0 auto;width:min(680px,86%);background:linear-gradient(180deg,transparent,rgba(224,242,254,.22));clip-path:polygon(6% 0,94% 0,100% 100%,0 100%);filter:blur(1px);opacity:.8}
   .projector{margin:0 auto;width:min(340px,72%);text-align:center}
-  .projector .base{height:16px;border-radius:50%;background:radial-gradient(ellipse at center, var(--beam,rgba(34,211,238,.5)) 0%, rgba(255,255,255,.06) 55%, transparent 72%);border:1px solid var(--line)}
+  .projector .base{height:16px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(224,242,254,.5) 0%, rgba(255,255,255,.06) 55%, transparent 72%);border:1px solid var(--line)}
   .projector .lbl{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.3em;color:var(--muted);margin-top:8px;text-transform:uppercase}
 
-  .holo-shell{position:relative;transform-style:preserve-3d;transition:transform .35s ease;will-change:transform}
-  .template{display:none}
-  .template.active{display:block;animation:powerOn .65s cubic-bezier(.2,.9,.25,1)}
+  .holo-shell{position:relative;transform-style:preserve-3d;transition:transform .35s ease;will-change:transform;animation:powerOn .65s cubic-bezier(.2,.9,.25,1)}
   @keyframes powerOn{0%{opacity:0;transform:translateY(16px) scaleY(.96);filter:brightness(2.2)}55%{opacity:1;filter:brightness(1.25)}100%{transform:none;filter:none}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   @keyframes flicker{0%,93%,96%,100%{opacity:1}94%,95%{opacity:.72}}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes spinR{to{transform:rotate(-360deg)}}
   @keyframes scanmove{0%{top:-12%}100%{top:112%}}
   @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
-  .holo{--c:#22d3ee;--c2:#0ea5b7;position:relative;border-radius:20px;padding:clamp(18px,3.4vw,34px);overflow:hidden;
+  /* ---------- hologram frame · Ice Quartz ---------- */
+  .holo{--c:#e0f2fe;--c2:#38bdf8;position:relative;border-radius:4px;padding:clamp(18px,3.4vw,34px);overflow:hidden;
     background:linear-gradient(165deg, color-mix(in srgb,var(--c) 13%, #060b14) 0%, rgba(5,9,17,.92) 55%);
     border:1px solid color-mix(in srgb,var(--c) 55%, transparent);
     box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 0 44px -6px color-mix(in srgb,var(--c) 45%, transparent), inset 0 0 60px -30px var(--c);
@@ -92,249 +65,48 @@
   .holo::after{content:"";position:absolute;left:0;right:0;height:90px;top:-12%;pointer-events:none;z-index:3;
     background:linear-gradient(180deg,transparent, color-mix(in srgb,var(--c) 20%, transparent), transparent);animation:scanmove 4.2s linear infinite}
   .holo.no-scan::after{display:none}
-  .corner{position:absolute;width:22px;height:22px;border:2px solid var(--c);z-index:4;opacity:.9}
-  .corner.tl{top:10px;left:10px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
-  .corner.tr{top:10px;right:10px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
-  .corner.bl{bottom:10px;left:10px;border-right:0;border-top:0;border-radius:0 0 0 6px}
-  .corner.br{bottom:10px;right:10px;border-left:0;border-top:0;border-radius:0 0 6px 0}
 
   .mono{font-family:"JetBrains Mono",monospace}
   .tag{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%, transparent);padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 8%, transparent)}
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--c);animation:pulseDot 1.8s infinite}
-  .avatar{position:relative;display:grid;place-items:center;font-weight:900;color:#04121a;background:linear-gradient(140deg,var(--c),var(--c2));flex:none}
+  .avatar{position:relative;display:grid;place-items:center;font-weight:900;color:#082f3f;background:linear-gradient(140deg,var(--c),var(--c2));flex:none}
   .chips{display:flex;flex-wrap:wrap;gap:7px}
   .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 40%, transparent);color:var(--text);background:rgba(255,255,255,.03)}
-  .chip.hot{background:var(--c);color:#04121a;font-weight:700;border-color:var(--c)}
+  .chip.hot{background:var(--c);color:#082f3f;font-weight:700;border-color:var(--c)}
   .stat b{display:block;font-size:clamp(20px,3vw,27px);font-weight:900;line-height:1}
   .stat span{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .proj{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.028);border-radius:14px;padding:15px;transition:.22s}
+  .proj{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.028);border-radius:4px;padding:15px;transition:.22s}
   .proj:hover{border-color:var(--c);transform:translateY(-3px);background:color-mix(in srgb,var(--c) 7%, transparent)}
-  .proj h4{margin:0 0 6px;font-size:15px}
+  .proj h3{margin:0 0 6px;font-size:15px}
   .proj p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.55}
-  .proj .stack{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--c);letter-spacing:.05em}
-  .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c2),var(--c));box-shadow:0 0 10px var(--c)}
-  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#04121a;font-weight:800;border:0;border-radius:11px;padding:12px 20px;font-size:14px;text-decoration:none;transition:.2s;min-height:44px}
-  .cta:hover{filter:brightness(1.12);transform:translateY(-1px)}
-  .cta.ghost{background:transparent;color:var(--c);border:1px solid var(--c)}
-  .sec-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin:0 0 12px;display:flex;align-items:center;gap:10px}
-  .sec-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+  .proj .stack{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--c2);letter-spacing:.05em}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#082f3f;font-weight:800;border:0;border-radius:11px;padding:12px 20px;font-size:14px;min-height:44px}
 
-  /* ===== T1 Cyber Deck ===== */
-  .t1-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;position:relative;z-index:2}
-  .t1 h2{font-size:clamp(30px,4.6vw,46px);margin:14px 0 6px;line-height:1.05;font-weight:900}
-  .t1 .role{font-family:"JetBrains Mono",monospace;color:var(--c);font-size:14px;margin:0 0 14px}
-  .t1 .bio{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 18px;max-width:46ch}
-  .t1-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-  .t1-stats .stat{border-left:2px solid var(--c);padding-left:12px}
-  .term{border:1px solid color-mix(in srgb,var(--c) 45%, transparent);border-radius:14px;background:rgba(2,8,12,.72);overflow:hidden;font-family:"JetBrains Mono",monospace}
-  .term-head{display:flex;gap:7px;align-items:center;padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;color:var(--muted)}
-  .term-head i{width:10px;height:10px;border-radius:50%}
-  .term-body{padding:15px 16px;font-size:12.8px;line-height:1.85;min-height:238px;color:#b9f3ff;white-space:pre-wrap}
-  .term-body .k{color:#7dd3fc}.term-body .s{color:#fde68a}.term-body .f{color:#6ee7b7}.term-body .cm{color:#5b7290}
-  .cursor{display:inline-block;width:8px;height:15px;background:var(--c);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  .skillrow{display:grid;grid-template-columns:96px 1fr 38px;gap:12px;align-items:center;font-size:12.5px;margin-bottom:11px}
-  .skillrow .mono{font-size:11px;color:var(--muted);text-align:right}
-  .t1-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;position:relative;z-index:2}
-
-  /* ===== T2 Orbital HUD ===== */
-  .t2{--c:#7dd3fc;--c2:#38bdf8;text-align:center}
-  .orbit-wrap{position:relative;width:230px;height:230px;margin:6px auto 4px}
-  .ring{position:absolute;border-radius:50%;border:1px dashed color-mix(in srgb,var(--c) 55%, transparent)}
-  .ring.r1{inset:0;animation:spin 26s linear infinite}
-  .ring.r2{inset:22px;border-style:solid;border-color:transparent;border-top-color:var(--c);border-bottom-color:var(--c);animation:spinR 16s linear infinite}
-  .ring.r3{inset:44px;animation:spin 10s linear infinite;border-color:color-mix(in srgb,var(--c) 30%, transparent)}
-  .ring .sat{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-  .t2 .avatar{position:absolute;inset:62px;border-radius:50%;font-size:34px;box-shadow:0 0 34px -4px var(--c)}
-  .t2 h2{font-size:clamp(28px,4.4vw,42px);margin:10px 0 4px;font-weight:900}
-  .t2 .role{color:var(--c);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
-  .t2 .bio{color:var(--muted);max-width:56ch;margin:0 auto 18px;line-height:1.65;font-size:14.5px}
-  .t2-stats{display:flex;justify-content:center;gap:clamp(18px,5vw,52px);flex-wrap:wrap;margin:18px 0 22px}
-  .t2-stats .stat{text-align:center}
-  .t2-stats .stat b{color:var(--c)}
-  .t2-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;position:relative;z-index:2}
-  .hud-readout{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.12em;border-top:1px solid rgba(255,255,255,.09);padding-top:14px;margin-top:22px;position:relative;z-index:2}
-  .hud-readout b{color:var(--c)}
-
-  /* ===== T3 Matrix Grid ===== */
-  .t3{--c:#34d399;--c2:#059669}
-  .t3::before{background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px),repeating-linear-gradient(90deg, rgba(52,211,153,.05) 0 1px, transparent 1px 34px),repeating-linear-gradient(0deg, rgba(52,211,153,.05) 0 1px, transparent 1px 34px)}
-  .t3-head{display:flex;gap:18px;align-items:center;position:relative;z-index:2;flex-wrap:wrap}
-  .t3 .avatar{width:84px;height:84px;border-radius:16px;font-size:27px;box-shadow:0 0 26px -6px var(--c)}
-  .t3 h2{margin:0 0 4px;font-size:clamp(25px,3.8vw,36px);font-weight:900}
-  .t3 .role{margin:0;color:var(--c);font-family:"JetBrains Mono",monospace;font-size:12.5px}
-  .t3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:2}
-  .tile{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.027);border-radius:14px;padding:16px}
-  .tile.wide{grid-column:span 2}
-  .tile h4{margin:0 0 8px;font-size:14px}
-  .tile p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.6}
-  .tile .big{font-size:30px;font-weight:900;color:var(--c);line-height:1}
-  .tile .cap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
-  .code-mini{font-family:"JetBrains Mono",monospace;font-size:11.8px;line-height:1.8;color:#a7f3d0;white-space:pre;overflow:hidden}
-  .code-mini .cm{color:#527a68}
-
-  /* ===== T4 Solar Prism ===== */
-  .t4{--c:#fbbf24;--c2:#d97706;border-radius:6px;clip-path:polygon(0 22px,22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
-  .t4-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;position:relative;z-index:2}
-  .t4 .avatar{width:96px;height:96px;font-size:30px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0;margin-bottom:16px}
-  .t4 h2{font-size:clamp(28px,4.2vw,40px);margin:0 0 6px;font-weight:900;line-height:1.08}
-  .t4 .role{color:var(--c);font-weight:700;font-size:14.5px;margin:0 0 12px}
-  .t4 .bio{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 18px}
-  .timeline{position:relative;padding-left:22px}
-  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--c),transparent)}
-  .tl-item{position:relative;padding-bottom:18px}
-  .tl-item::before{content:"";position:absolute;left:-21.5px;top:5px;width:9px;height:9px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 10px var(--c)}
-  .tl-item h4{margin:0 0 3px;font-size:14.5px}
-  .tl-item .when{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--c);letter-spacing:.08em}
-  .tl-item p{margin:5px 0 0;color:var(--muted);font-size:12.8px;line-height:1.55}
-  .t4-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:6px}
-  .t4-stats .stat b{color:var(--c)}
-
-  /* ===== T5 Crimson Core ===== */
-  .t5{--c:#fb7185;--c2:#e11d48;text-align:center}
-  .core-wrap{position:relative;width:190px;height:190px;margin:2px auto 6px}
-  .core{position:absolute;inset:52px;border-radius:50%;background:radial-gradient(circle at 38% 35%, #fff1f2, var(--c) 42%, var(--c2) 78%);box-shadow:0 0 46px 2px color-mix(in srgb,var(--c) 65%, transparent);display:grid;place-items:center;font-weight:900;font-size:29px;color:#2a060d;animation:pulseCore 2.6s ease-in-out infinite}
-  @keyframes pulseCore{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-  .core-ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 45%, transparent)}
-  .core-ring.a{inset:26px;animation:spin 20s linear infinite;border-style:dashed}
-  .core-ring.b{inset:2px;animation:spinR 30s linear infinite;border-color:color-mix(in srgb,var(--c) 22%, transparent)}
-  .core-ring .sat{position:absolute;bottom:6px;left:22%;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-  .t5 h2{font-size:clamp(28px,4.4vw,42px);margin:8px 0 4px;font-weight:900}
-  .t5 .role{color:var(--c);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
-  .t5 .bio{color:var(--muted);max-width:58ch;margin:0 auto 18px;line-height:1.65;font-size:14.5px}
-  .t5-list{max-width:760px;margin:20px auto 0;text-align:left;position:relative;z-index:2;display:grid;gap:10px}
-  .t5-row{display:flex;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.027);border-radius:13px;padding:13px 16px;transition:.2s}
-  .t5-row:hover{border-color:var(--c);transform:translateX(4px)}
-  .t5-row .idx{font-family:"JetBrains Mono",monospace;color:var(--c);font-weight:800;font-size:13px}
-  .t5-row h4{margin:0 0 2px;font-size:14.5px}
-  .t5-row p{margin:0;color:var(--muted);font-size:12.5px}
-  .t5-row .metric{margin-left:auto;text-align:right;flex:none}
-  .t5-row .metric b{display:block;color:var(--c);font-size:16px}
-  .t5-row .metric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
-  .t5-stats{display:flex;justify-content:center;gap:clamp(18px,5vw,48px);flex-wrap:wrap;margin-top:20px}
-  .t5-stats .stat b{color:var(--c)}
-
-  /* ===== T6 Violet Nebula ===== */
-  .t6{--c:#a78bfa;--c2:#7c3aed}
-  .t6::before{background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px),radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.75) 50%, transparent 51%),radial-gradient(1.5px 1.5px at 78% 14%, rgba(255,255,255,.6) 50%, transparent 51%),radial-gradient(2px 2px at 88% 58%, rgba(255,255,255,.55) 50%, transparent 51%),radial-gradient(1.5px 1.5px at 34% 78%, rgba(255,255,255,.5) 50%, transparent 51%),radial-gradient(2px 2px at 58% 38%, rgba(255,255,255,.45) 50%, transparent 51%),radial-gradient(1.5px 1.5px at 6% 64%, rgba(255,255,255,.5) 50%, transparent 51%)}
-  .nebula{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none}
-  .nebula.a{width:340px;height:340px;top:-120px;right:-80px;background:radial-gradient(circle,var(--c) 0%,transparent 65%)}
-  .nebula.b{width:260px;height:260px;bottom:-110px;left:-60px;background:radial-gradient(circle,var(--c2) 0%,transparent 65%)}
-  .t6-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;position:relative;z-index:2}
-  .t6 .avatar{width:92px;height:92px;border-radius:50%;font-size:29px;box-shadow:0 0 30px -4px var(--c);margin-bottom:16px}
-  .t6 h2{font-size:clamp(28px,4.2vw,40px);margin:12px 0 6px;font-weight:900;line-height:1.08}
-  .t6 .role{color:var(--c);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.1em;margin:0 0 12px}
-  .t6 .bio{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0 0 18px}
-  .t6-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-  .t6-stats .stat{border:1px solid color-mix(in srgb,var(--c) 35%, transparent);border-radius:12px;padding:12px;background:rgba(255,255,255,.025)}
-  .t6-stats .stat b{color:var(--c)}
-  .t6-projects{display:grid;gap:12px;position:relative;z-index:2}
-  .constel{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.14em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.09);padding-top:14px;margin-top:22px;position:relative;z-index:2}
-  .constel b{color:var(--c)}
-
-  /* ===== T7 Deep Sea Sonar ===== */
-  .t7{--c:#2dd4bf;--c2:#0d9488}
-  .sonar-wrap{position:relative;width:210px;height:210px;margin:4px auto 2px}
-  .sonar-ring{position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 55%, transparent);animation:sonarPulse 3.2s ease-out infinite}
-  .sonar-ring.d1{animation-delay:1.05s}.sonar-ring.d2{animation-delay:2.1s}
-  @keyframes sonarPulse{0%{inset:88px;opacity:.95}100%{inset:2px;opacity:0}}
-  .sonar-sweep{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(from 0deg, color-mix(in srgb,var(--c) 38%, transparent), transparent 26%);animation:spin 5.5s linear infinite}
-  .sonar-grid{position:absolute;inset:14px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 35%, transparent);background:repeating-radial-gradient(circle, transparent 0 26px, color-mix(in srgb,var(--c) 14%, transparent) 26px 27px)}
-  .t7 .avatar{position:absolute;inset:72px;border-radius:50%;font-size:26px;box-shadow:0 0 30px -4px var(--c);z-index:2}
-  .blip{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);animation:pulseDot 2.2s infinite;z-index:2}
-  .t7{text-align:center}
-  .t7 h2{font-size:clamp(28px,4.4vw,42px);margin:10px 0 4px;font-weight:900}
-  .t7 .role{color:var(--c);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
-  .t7 .bio{color:var(--muted);max-width:56ch;margin:0 auto 18px;line-height:1.65;font-size:14.5px}
-  .depth{display:flex;justify-content:center;gap:clamp(16px,4.5vw,44px);flex-wrap:wrap;margin:18px 0 22px}
-  .depth .stat{text-align:center}
-  .depth .stat b{color:var(--c)}
-  .depth .stat .mono{font-size:10px;color:var(--muted);letter-spacing:.14em;display:block;margin-bottom:5px}
-  .t7-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;position:relative;z-index:2}
-
-  /* ===== T8 Amber Forge ===== */
-  .t8{--c:#f59e0b;--c2:#b45309}
-  .t8-head{display:flex;gap:20px;align-items:flex-start;position:relative;z-index:2;flex-wrap:wrap}
-  .stamp{flex:none;text-align:center;border:2px dashed color-mix(in srgb,var(--c) 65%, transparent);border-radius:14px;padding:16px 14px 12px;transform:rotate(-4deg);background:color-mix(in srgb,var(--c) 7%, transparent)}
-  .stamp .avatar{width:74px;height:74px;border-radius:12px;font-size:25px;margin:0 auto 9px;box-shadow:0 0 22px -6px var(--c)}
-  .stamp .mono{font-size:9.5px;letter-spacing:.2em;color:var(--c)}
-  .t8 h2{margin:0 0 5px;font-size:clamp(26px,3.9vw,37px);font-weight:900}
-  .t8 .role{margin:0 0 10px;color:var(--c);font-weight:700;font-size:14.5px}
-  .t8 .bio{color:var(--muted);line-height:1.65;font-size:14.5px;margin:0;max-width:52ch}
-  .spec-table{width:100%;border-collapse:collapse;margin-top:22px;position:relative;z-index:2;font-size:13.5px}
-  .spec-table th,.spec-table td{border:1px solid rgba(255,255,255,.1);padding:11px 14px;text-align:left;vertical-align:top}
-  .spec-table th{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--c);text-transform:uppercase;background:rgba(255,255,255,.03);width:170px}
-  .spec-table td{color:var(--muted);line-height:1.55}
-  .spec-table td b{color:var(--text)}
-  .t8-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:2}
-  .t8-stats .stat b{color:var(--c)}
-
-  /* ===== T9 Ice Quartz ===== */
-  .t9{--c:#e0f2fe;--c2:#7dd3fc;border-radius:4px}
-  .t9 .tag{color:var(--c)}
   .shard{position:absolute;background:linear-gradient(150deg, rgba(224,242,254,.17), rgba(125,211,252,.05) 60%, transparent);border:1px solid rgba(224,242,254,.22);pointer-events:none}
   .shard.s1{width:190px;height:270px;top:-70px;right:6%;transform:rotate(24deg);clip-path:polygon(50% 0,100% 30%,78% 100%,18% 88%,0 26%)}
   .shard.s2{width:120px;height:180px;bottom:-60px;left:4%;transform:rotate(-18deg);clip-path:polygon(50% 0,100% 34%,72% 100%,22% 92%,0 30%)}
-  .t9-layout{position:relative;z-index:2;text-align:center;padding:8px 0 2px}
-  .t9 .avatar{width:88px;height:88px;margin:0 auto 16px;font-size:28px;color:#082f3f;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);border-radius:0;box-shadow:0 0 30px -6px var(--c2)}
-  .t9 h2{font-size:clamp(30px,4.8vw,46px);margin:12px 0 6px;font-weight:900;letter-spacing:.01em}
-  .t9 .role{color:var(--c2);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px}
-  .t9 .bio{color:var(--muted);max-width:54ch;margin:0 auto 20px;line-height:1.7;font-size:14.5px}
-  .t9-stats{display:flex;justify-content:center;gap:clamp(20px,5vw,54px);flex-wrap:wrap;margin:20px 0 24px}
-  .t9-stats .stat{text-align:center}
-  .t9-stats .stat b{color:var(--c)}
-  .t9-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;position:relative;z-index:2}
-  .t9 .proj{border-radius:4px}
+  .profile{position:relative;z-index:2;text-align:center;padding:8px 0 2px}
+  .profile .avatar{width:88px;height:88px;margin:0 auto 16px;font-size:28px;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);box-shadow:0 0 30px -6px var(--c2)}
+  .profile h1{font-size:clamp(30px,4.8vw,46px);margin:12px 0 6px;font-weight:900;letter-spacing:.01em;line-height:1.1}
+  .profile .role{color:var(--c2);font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 14px}
+  .profile .bio{color:var(--muted);max-width:54ch;margin:0 auto 20px;line-height:1.7;font-size:14.5px}
+  .stats{display:flex;justify-content:center;gap:clamp(20px,5vw,54px);flex-wrap:wrap;margin:20px 0 24px}
+  .stats .stat{text-align:center}
+  .stats .stat b{color:var(--c)}
+  .contact-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .contact-row .loc{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);letter-spacing:.16em}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;position:relative;z-index:2;margin-top:26px}
+  .sec-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin:26px 0 0;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+  .sec-label::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
 
-  /* ===== T10 Retro Arcade ===== */
-  .t10{--c:#f472b6;--c2:#db2777;border-radius:10px}
-  .t10::before{background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 4px),repeating-linear-gradient(0deg, rgba(244,114,182,.055) 0 2px, transparent 2px 26px),repeating-linear-gradient(90deg, rgba(244,114,182,.055) 0 2px, transparent 2px 26px)}
-  .crt{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 55%, rgba(10,2,8,.5) 100%);z-index:1}
-  .t10-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--c);position:relative;z-index:2;text-transform:uppercase}
-  .t10-main{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:16px;position:relative;z-index:2}
-  .pixel-av{width:96px;height:96px;flex:none;display:grid;place-items:center;font-weight:900;font-size:28px;color:#2b0716;background:linear-gradient(140deg,var(--c),var(--c2));border:3px solid #fdf2f8;box-shadow:6px 6px 0 color-mix(in srgb,var(--c) 60%, transparent);image-rendering:pixelated}
-  .t10 h2{font-size:clamp(27px,4.2vw,40px);margin:0 0 5px;font-weight:900;text-shadow:3px 3px 0 color-mix(in srgb,var(--c2) 55%, transparent)}
-  .t10 .role{color:var(--c);font-family:"JetBrains Mono",monospace;font-size:13px;margin:0 0 10px}
-  .t10 .bio{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0;max-width:52ch}
-  .scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;position:relative;z-index:2}
-  .score{border:2px solid color-mix(in srgb,var(--c) 55%, transparent);background:rgba(0,0,0,.35);padding:12px 10px;text-align:center}
-  .score .mono{font-size:9.5px;letter-spacing:.18em;color:var(--muted);display:block;margin-bottom:6px}
-  .score b{font-family:"JetBrains Mono",monospace;font-size:clamp(17px,2.6vw,23px);color:var(--c)}
-  .quest{display:grid;gap:10px;margin-top:14px;position:relative;z-index:2}
-  .quest-row{display:flex;gap:13px;align-items:center;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.027);padding:12px 15px;transition:.2s}
-  .quest-row:hover{border-color:var(--c);transform:translateX(4px)}
-  .quest-row .q{font-family:"JetBrains Mono",monospace;font-weight:800;color:var(--c);font-size:12px;flex:none}
-  .quest-row h4{margin:0 0 2px;font-size:14.5px}
-  .quest-row p{margin:0;color:var(--muted);font-size:12.5px}
-  .quest-row .xp{margin-left:auto;flex:none;font-family:"JetBrains Mono",monospace;font-size:11px;color:#04121a;background:var(--c);font-weight:800;padding:5px 9px}
-
-  /* ---------- note + footer ---------- */
-  .howto{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.025);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .howto h3{margin:0 0 6px;font-size:14.5px}
-  .howto p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
-  .howto .n{font-family:"JetBrains Mono",monospace;color:var(--cyan);font-size:11px;letter-spacing:.15em}
-  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;line-height:1.8}
-  .options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  /* ---------- controls + footer ---------- */
+  .options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   .opt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:600;min-height:40px}
-  .opt[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+  .opt[aria-pressed="true"]{border-color:var(--ice2);color:var(--ice)}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12.5px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em;line-height:1.8}
 
   @media (max-width:900px){
-    .tabs{grid-template-columns:repeat(2,1fr)}
-    .tab:last-child{grid-column:span 2}
-    .t1-grid,.t4-layout,.t6-layout{grid-template-columns:1fr}
-    .t1-projects,.t2-projects,.t7-projects,.t9-projects{grid-template-columns:1fr}
-    .t3-grid{grid-template-columns:repeat(2,1fr)}
-    .tile.wide{grid-column:span 2}
-    .scorebar{grid-template-columns:repeat(2,1fr)}
-    .howto{grid-template-columns:1fr}
-  }
-  @media (max-width:480px){
-    .t3-grid{grid-template-columns:1fr}
-    .tile.wide{grid-column:span 1}
-    .skillrow{grid-template-columns:78px 1fr 34px}
-    .t10-main{grid-template-columns:1fr}
-    .spec-table th{width:118px}
-    .counter{margin-left:0}
+    .projects{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -345,428 +117,57 @@
 <div class="bg-fx"></div><div class="bg-grid"></div>
 
 <div class="wrap">
-  <header class="top">
-    <div class="sysline">Holo-Portfolio System · Online</div>
-    <h1>10 mẫu Portfolio <em>Hologram</em><br><span class="thin">cho Lập trình viên / Developer</span></h1>
-    <p class="lead">Cùng một hồ sơ developer, <b>10 phong cách trình chiếu hologram khác nhau</b> — đổi mẫu bằng các thẻ bên dưới, rê chuột (hoặc nghiêng máy) lên khung để thấy hiệu ứng 3D. Mẫu <b>HOLO-09 Ice Quartz</b> đã được điền hồ sơ thật của <b>Vy Nhật Duy</b> và mở sẵn khi vào trang; các mẫu còn lại dùng dữ liệu mẫu để tham khảo phong cách.</p>
-  </header>
-
-  <!-- SWITCHER -->
-  <section class="switcher" aria-label="Chọn mẫu portfolio">
-    <div class="switcher-label"><span>// Chọn mẫu trình chiếu</span><span>Nhấn vào thẻ hoặc dùng ← →</span></div>
-    <div class="tabs" role="tablist">
-      <button class="tab" style="--c:#22d3ee" data-go="0" role="tab" aria-selected="false"><span class="no">HOLO-01</span><span class="nm">Cyber Deck</span><span class="ds">Terminal &amp; code sống, tông cyan lạnh</span></button>
-      <button class="tab" style="--c:#7dd3fc" data-go="1" role="tab" aria-selected="false"><span class="no">HOLO-02</span><span class="nm">Orbital HUD</span><span class="ds">Vòng quỹ đạo xoay quanh avatar, kiểu phi hành</span></button>
-      <button class="tab" style="--c:#34d399" data-go="2" role="tab" aria-selected="false"><span class="no">HOLO-03</span><span class="nm">Matrix Grid</span><span class="ds">Lưới ô dữ liệu xanh lục, đậm chất hacker</span></button>
-      <button class="tab" style="--c:#fbbf24" data-go="3" role="tab" aria-selected="false"><span class="no">HOLO-04</span><span class="nm">Solar Prism</span><span class="ds">Lăng kính hổ phách, góc cắt sắc, timeline sự nghiệp</span></button>
-      <button class="tab" style="--c:#fb7185" data-go="4" role="tab" aria-selected="false"><span class="no">HOLO-05</span><span class="nm">Crimson Core</span><span class="ds">Lõi năng lượng đỏ hồng, dự án dạng danh sách tác động</span></button>
-      <button class="tab" style="--c:#a78bfa" data-go="5" role="tab" aria-selected="false"><span class="no">HOLO-06</span><span class="nm">Violet Nebula</span><span class="ds">Tinh vân tím &amp; sao, hồ sơ kể chuyện sáng tạo</span></button>
-      <button class="tab" style="--c:#2dd4bf" data-go="6" role="tab" aria-selected="false"><span class="no">HOLO-07</span><span class="nm">Deep Sea Sonar</span><span class="ds">Sóng sonar ngọc lam, quét radar quanh avatar</span></button>
-      <button class="tab" style="--c:#f59e0b" data-go="7" role="tab" aria-selected="false"><span class="no">HOLO-08</span><span class="nm">Amber Forge</span><span class="ds">Thẻ hồ sơ đóng dấu, bảng thông số kiểu bản vẽ kỹ thuật</span></button>
-      <button class="tab active" style="--c:#e0f2fe" data-go="8" role="tab" aria-selected="true"><span class="no">HOLO-09</span><span class="nm">Ice Quartz</span><span class="ds">Pha lê băng trắng xanh, tối giản và sang trọng</span></button>
-      <button class="tab" style="--c:#f472b6" data-go="9" role="tab" aria-selected="false"><span class="no">HOLO-10</span><span class="nm">Retro Arcade</span><span class="ds">Máy game thùng 8-bit, điểm số &amp; nhiệm vụ như game</span></button>
-    </div>
-    <div class="navrow">
-      <button class="navbtn" id="prevBtn">← Mẫu trước</button>
-      <button class="navbtn" id="nextBtn">Mẫu sau →</button>
-      <button class="opt" id="scanToggle" aria-pressed="true">▦ Quét sáng: Bật</button>
-      <button class="opt" id="tiltToggle" aria-pressed="true">◈ Nghiêng 3D: Bật</button>
-      <div class="counter">MẪU <b id="curNo">09</b> / 10 — <span id="curName">ICE QUARTZ</span></div>
-    </div>
-  </section>
-
   <!-- STAGE -->
   <main class="stage">
     <div class="holo-shell" id="shell">
-
-      <!-- ============ T1 CYBER DECK ============ -->
-      <article class="template" data-name="CYBER DECK">
-        <div class="holo t1" style="--c:#22d3ee;--c2:#0891b2">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="t1-grid">
-            <div>
-              <span class="tag"><i></i> Available for work · 2026</span>
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">&gt; Senior Full-Stack Developer_</p>
-              <p class="bio">6 năm xây dựng sản phẩm web quy mô lớn — từ API chịu tải cao đến giao diện mượt mà. Đam mê hệ thống sạch, hiệu năng thật và trải nghiệm người dùng đến từng mili-giây.</p>
-              <div class="chips"><span class="chip hot">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Go</span><span class="chip">PostgreSQL</span><span class="chip">AWS</span><span class="chip">Docker</span></div>
-              <div class="t1-stats">
-                <div class="stat"><b>6+</b><span>Năm kinh nghiệm</span></div>
-                <div class="stat"><b>48</b><span>Dự án đã ship</span></div>
-                <div class="stat"><b>12k+</b><span>Commit GitHub</span></div>
-              </div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <a class="cta" href="mailto:hello@example.dev">✉ Liên hệ ngay</a>
-                <a class="cta ghost" href="#" onclick="return false">GitHub ↗</a>
-              </div>
-            </div>
-            <div>
-              <div class="term">
-                <div class="term-head"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span style="margin-left:6px">khang@dev: ~/portfolio — zsh</span></div>
-                <div class="term-body" id="termBody"></div>
-              </div>
-              <div style="margin-top:18px">
-                <p class="sec-label">Mức độ thành thạo</p>
-                <div class="skillrow"><span>Frontend</span><div class="bar"><i style="width:94%"></i></div><span class="mono">94%</span></div>
-                <div class="skillrow"><span>Backend</span><div class="bar"><i style="width:90%"></i></div><span class="mono">90%</span></div>
-                <div class="skillrow"><span>DevOps</span><div class="bar"><i style="width:78%"></i></div><span class="mono">78%</span></div>
-                <div class="skillrow"><span>Mobile</span><div class="bar"><i style="width:72%"></i></div><span class="mono">72%</span></div>
-              </div>
-            </div>
+      <div class="holo" id="holoFrame">
+        <div class="shard s1"></div><div class="shard s2"></div>
+        <div class="profile">
+          <div class="avatar">ND</div>
+          <span class="tag"><i></i> Backend Developer · Hồ sơ dự án</span>
+          <h1>Vy Nhật Duy</h1>
+          <p class="role">Backend Developer · .NET &amp; System Architecture</p>
+          <p class="bio">Tập trung phát triển hệ thống backend và nền tảng phần mềm với .NET, Clean Architecture, Domain-Driven Design và kiến trúc hướng dịch vụ. Có kinh nghiệm thiết kế API, cơ sở dữ liệu, xử lý nghiệp vụ, tích hợp các dịch vụ hạ tầng và triển khai ứng dụng bằng Docker/Docker Compose. Quan tâm đến tính maintainable, khả năng mở rộng, độ tin cậy và quy trình kiểm thử – triển khai thực tế.</p>
+          <div class="chips" style="justify-content:center"><span class="chip hot">.NET / C#</span><span class="chip">Clean Architecture / DDD</span><span class="chip">Microservices / REST API</span><span class="chip">MySQL / Redis</span><span class="chip">Docker / Docker Compose</span></div>
+          <div class="stats">
+            <div class="stat"><b>.NET 8/9</b><span>Nền tảng phát triển chính</span></div>
+            <div class="stat"><b>13</b><span>Service trong hệ thống B2C</span></div>
+            <div class="stat"><b>15</b><span>Module trong nền tảng LMS</span></div>
+            <div class="stat"><b>20</b><span>Người chơi mỗi trận game MOBA BR</span></div>
           </div>
-          <div class="t1-projects">
-            <div class="proj"><h4>⚡ PulseAPI Gateway</h4><p>Cổng API xử lý 40 triệu request/ngày, độ trễ p99 dưới 38ms cho 3 sàn thương mại điện tử.</p><div class="stack">GO · REDIS · KUBERNETES</div></div>
-            <div class="proj"><h4>🛒 ShopFlow Commerce</h4><p>Nền tảng bán hàng đa kênh, tăng tỉ lệ chuyển đổi 23% sau 2 tháng tái cấu trúc frontend.</p><div class="stack">NEXT.JS · STRIPE · POSTGRES</div></div>
-            <div class="proj"><h4>🤖 DevCopilot</h4><p>Trợ lý AI review code tự động cho team 40 dev, cắt 30% thời gian review pull request.</p><div class="stack">PYTHON · LLM · GITHUB API</div></div>
+          <div class="contact-row">
+            <span class="cta" style="cursor:default">Liên hệ hợp tác</span>
+            <span class="loc">ĐỊA ĐIỂM · VIỆT NAM</span>
           </div>
         </div>
-      </article>
-
-      <!-- ============ T2 ORBITAL HUD ============ -->
-      <article class="template" data-name="ORBITAL HUD">
-        <div class="holo t2" style="--c:#7dd3fc;--c2:#0284c7">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div style="position:relative;z-index:2">
-            <span class="tag"><i></i> Signal locked · Hồ Chí Minh, VN</span>
-            <div class="orbit-wrap">
-              <div class="ring r1"><span class="sat"></span></div>
-              <div class="ring r2"></div>
-              <div class="ring r3"><span class="sat" style="top:auto;bottom:-5px"></span></div>
-              <div class="avatar">NK</div>
-            </div>
-            <h2>Nguyễn Minh Khang</h2>
-            <p class="role">Full-Stack Developer · System Architect</p>
-            <p class="bio">Thiết kế và vận hành hệ thống phục vụ hàng triệu người dùng. Tư duy “orbit”: mọi module xoay quanh một lõi ổn định — dữ liệu đúng, giao diện nhanh, hạ tầng bền.</p>
-            <div class="chips" style="justify-content:center"><span class="chip hot">React / Next.js</span><span class="chip">Node.js</span><span class="chip">GraphQL</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Kafka</span></div>
-            <div class="t2-stats">
-              <div class="stat"><b>6+</b><span>Năm</span></div>
-              <div class="stat"><b>2.4M</b><span>User phục vụ</span></div>
-              <div class="stat"><b>99.98%</b><span>Uptime hệ thống</span></div>
-              <div class="stat"><b>15</b><span>Dev đã mentor</span></div>
-            </div>
-            <a class="cta" href="mailto:hello@example.dev">📡 Mở kênh liên lạc</a>
-          </div>
-          <div class="t2-projects">
-            <div class="proj"><h4>🛰 Orbit Analytics</h4><p>Dashboard realtime theo dõi 120+ chỉ số sản phẩm, cập nhật dưới 1 giây qua WebSocket.</p><div class="stack">REACT · CLICKHOUSE · WS</div></div>
-            <div class="proj"><h4>☁ CloudForge</h4><p>Công cụ nội bộ tự động hoá triển khai, giảm thời gian release từ 2 giờ xuống 9 phút.</p><div class="stack">GO · TERRAFORM · AWS</div></div>
-            <div class="proj"><h4>💬 NovaChat</h4><p>Ứng dụng nhắn tin mã hoá đầu-cuối cho 300k người dùng, đồng bộ đa thiết bị tức thì.</p><div class="stack">RUST · WEBRTC · REDIS</div></div>
-          </div>
-          <div class="hud-readout"><span>LAT <b>10.762622</b></span><span>LNG <b>106.660172</b></span><span>MODE <b>REMOTE / HYBRID</b></span><span>STATUS <b>OPEN TO WORK</b></span></div>
+        <p class="sec-label">Dự án tiêu biểu</p>
+        <div class="projects">
+          <div class="proj"><h3>🎓 LMS – Learning Management System</h3><p>Nền tảng quản lý học tập xây dựng theo kiến trúc Modular Monolith trên .NET 9. Hệ thống được chia thành 15 module nghiệp vụ, sử dụng Clean Architecture, hợp đồng Contracts giữa các module, MySQL/SQLite và định hướng triển khai bằng Docker.</p><div class="stack">.NET 9 · C# · BLAZOR · MYSQL · DOCKER</div></div>
+          <div class="proj"><h3>🛒 Salamass – B2C E-commerce Platform</h3><p>Hệ thống thương mại điện tử theo kiến trúc microservices với 13 service bao gồm API Gateway, Auth, User, Product, Order, Payment, Shipment và các dịch vụ hỗ trợ. Thiết kế theo Clean Architecture và DDD, sử dụng YARP Gateway, Redis, MySQL, Docker; có các luồng nghiệp vụ đơn hàng, thanh toán, vận chuyển và xử lý sự cố.</p><div class="stack">.NET 8 · MICROSERVICES · YARP · MYSQL · REDIS · DOCKER</div></div>
+          <div class="proj"><h3>🎮 Hybrid Battle Royale MOBA</h3><p>Thiết kế gameplay và kiến trúc cho game mobile kết hợp MOBA với Battle Royale. Định hướng trận đấu 20 người, hỗ trợ Solo và Squad, chiến đấu hybrid, trang bị ghép từ mảnh nguyên liệu, khu vực tài nguyên và cơ chế hồi sinh/thoát giao tranh đã được xác lập ở mức gameplay baseline.</p><div class="stack">GAME DESIGN · UNITY (ĐỊNH HƯỚNG) · GAMEPLAY ARCHITECTURE · MULTIPLAYER DESIGN</div></div>
         </div>
-      </article>
-
-      <!-- ============ T3 MATRIX GRID ============ -->
-      <article class="template" data-name="MATRIX GRID">
-        <div class="holo t3" style="--c:#34d399;--c2:#059669">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="t3-head">
-            <div class="avatar">NK</div>
-            <div style="flex:1;min-width:220px">
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">$ whoami → backend-leaning full-stack developer</p>
-            </div>
-            <span class="tag"><i></i> root access: granted</span>
-          </div>
-          <div class="t3-grid">
-            <div class="tile wide"><h4>// Giới thiệu</h4><p>Developer 6 năm kinh nghiệm, mạnh về hệ thống backend và dữ liệu. Từng dẫn dắt migration monolith → microservices cho nền tảng 2 triệu người dùng mà không downtime.</p></div>
-            <div class="tile"><div class="big">48</div><div class="cap">Dự án hoàn thành</div></div>
-            <div class="tile"><div class="big">31</div><div class="cap">Khách hàng / đối tác</div></div>
-            <div class="tile wide"><h4>// Đoạn code tự hào nhất</h4><div class="code-mini"><span class="cm">// giảm 82% truy vấn N+1</span>
-const users = await db.users
-  .withGraphFetched('[posts, roles]')
-  .where('active', true);</div></div>
-            <div class="tile"><h4>Ngôn ngữ</h4><div class="chips"><span class="chip hot">TypeScript</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">SQL</span></div></div>
-            <div class="tile"><h4>Hạ tầng</h4><div class="chips"><span class="chip">Docker</span><span class="chip">K8s</span><span class="chip">AWS</span><span class="chip">CI/CD</span></div></div>
-            <div class="tile wide"><h4>🏦 CoreBank Ledger</h4><p>Sổ cái giao dịch cho fintech — xử lý 8.000 giao dịch/giây, đối soát tự động 100%, đạt chuẩn kiểm toán độc lập.</p><p class="mono" style="color:var(--c);font-size:11px;margin-top:8px">GO · POSTGRES · KAFKA · GRPC</p></div>
-            <div class="tile wide"><h4>🔍 SearchCraft Engine</h4><p>Công cụ tìm kiếm tiếng Việt có dấu/không dấu cho sàn TMĐT, CTR tăng 31% sau khi thay engine cũ.</p><p class="mono" style="color:var(--c);font-size:11px;margin-top:8px">ELASTICSEARCH · NODE.JS · REDIS</p></div>
-          </div>
-          <div style="margin-top:20px;position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap">
-            <a class="cta" href="mailto:hello@example.dev">./lien-he --ngay</a>
-            <a class="cta ghost" href="#" onclick="return false">cat cv.pdf ↓</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============ T4 SOLAR PRISM ============ -->
-      <article class="template" data-name="SOLAR PRISM">
-        <div class="holo t4" style="--c:#fbbf24;--c2:#b45309">
-          <div class="t4-layout">
-            <div>
-              <div class="avatar">NK</div>
-              <span class="tag"><i></i> Hồ sơ đã xác thực</span>
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">Senior Developer · Tech Lead</p>
-              <p class="bio">Đi từ junior viết từng dòng code đến tech lead dẫn team 8 người. Thế mạnh: biến yêu cầu kinh doanh mơ hồ thành sản phẩm chạy thật, đúng hạn, dễ mở rộng.</p>
-              <div class="chips" style="margin-bottom:18px"><span class="chip hot">Leadership</span><span class="chip">System Design</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Agile</span></div>
-              <div class="t4-stats">
-                <div class="stat"><b>8</b><span>Dev trong team</span></div>
-                <div class="stat"><b>96%</b><span>Đúng deadline</span></div>
-                <div class="stat"><b>4.9★</b><span>Đánh giá khách</span></div>
-              </div>
-              <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-                <a class="cta" href="mailto:hello@example.dev">Trao đổi công việc</a>
-              </div>
-            </div>
-            <div>
-              <p class="sec-label">Hành trình sự nghiệp</p>
-              <div class="timeline">
-                <div class="tl-item"><span class="when">2023 — NAY</span><h4>Tech Lead · TechViet Labs</h4><p>Dẫn dắt team nền tảng, định hướng kiến trúc cho 5 sản phẩm SaaS B2B, doanh thu dòng sản phẩm tăng 2,3 lần.</p></div>
-                <div class="tl-item"><span class="when">2021 — 2023</span><h4>Senior Full-Stack Developer · ShopFlow</h4><p>Chủ trì tái cấu trúc frontend và xây hệ thống design system dùng chung cho 4 đội sản phẩm.</p></div>
-                <div class="tl-item"><span class="when">2020 — 2021</span><h4>Developer · Freelance quốc tế</h4><p>Hoàn thành 20+ dự án cho khách Mỹ, Úc, Singapore — 100% đánh giá 5 sao trên nền tảng freelance.</p></div>
-                <div class="tl-item"><span class="when">2019 — 2020</span><h4>Junior Developer · StartupHub</h4><p>Bắt đầu sự nghiệp với sản phẩm ed-tech, học được bài học lớn nhất: ship nhanh, đo thật, sửa liên tục.</p></div>
-              </div>
-              <p class="sec-label" style="margin-top:4px">Dự án tiêu biểu</p>
-              <div class="proj"><h4>☀ EduSpark Platform</h4><p>Nền tảng học trực tuyến 500k học viên, livestream độ trễ thấp và hệ thống bài tập chấm tự động.</p><div class="stack">NEXT.JS · WEBRTC · SUPABASE</div></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============ T5 CRIMSON CORE ============ -->
-      <article class="template" data-name="CRIMSON CORE">
-        <div class="holo t5" style="--c:#fb7185;--c2:#be123c">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div style="position:relative;z-index:2">
-            <span class="tag"><i></i> Core online · Năng lượng 100%</span>
-            <div class="core-wrap">
-              <div class="core-ring a"><span class="sat"></span></div>
-              <div class="core-ring b"></div>
-              <div class="core">NK</div>
-            </div>
-            <h2>Nguyễn Minh Khang</h2>
-            <p class="role">Creative Developer · Performance Obsessed</p>
-            <p class="bio">Chuyên trị những bài toán “khó nhằn”: hiệu năng, realtime và tương tác. Mỗi dự án là một lõi năng lượng — nhỏ gọn, mạnh mẽ và toả sáng đúng chỗ.</p>
-            <div class="chips" style="justify-content:center"><span class="chip hot">WebGL / Three.js</span><span class="chip">React</span><span class="chip">Rust</span><span class="chip">WebAssembly</span><span class="chip">Node.js</span></div>
-          </div>
-          <div class="t5-list">
-            <div class="t5-row"><span class="idx">01</span><div><h4>🎮 Nebula Engine — Web game engine 60fps</h4><p>Engine game 2D chạy thuần trình duyệt, 40k lượt chơi trong tháng đầu.</p></div><div class="metric"><b>60 FPS</b><span>Ổn định</span></div></div>
-            <div class="t5-row"><span class="idx">02</span><div><h4>📊 StreamViz — Biểu đồ realtime 1M điểm dữ liệu</h4><p>Render triệu điểm dữ liệu không giật nhờ WebGL và virtual hoá theo viewport.</p></div><div class="metric"><b>1M+</b><span>Điểm / khung</span></div></div>
-            <div class="t5-row"><span class="idx">03</span><div><h4>🎧 WaveRoom — Phòng nhạc cùng nghe realtime</h4><p>Đồng bộ âm thanh cho 500 người nghe cùng lúc, lệch tối đa 40ms giữa các máy.</p></div><div class="metric"><b>40ms</b><span>Độ lệch sync</span></div></div>
-          </div>
-          <div class="t5-stats">
-            <div class="stat"><b>6+</b><span>Năm kinh nghiệm</span></div>
-            <div class="stat"><b>48</b><span>Dự án đã ship</span></div>
-            <div class="stat"><b>17</b><span>Giải / hackathon</span></div>
-          </div>
-          <div style="margin-top:22px;position:relative;z-index:2"><a class="cta" href="mailto:hello@example.dev">🔥 Kích hoạt hợp tác</a></div>
-        </div>
-      </article>
-
-      <!-- ============ T6 VIOLET NEBULA ============ -->
-      <article class="template" data-name="VIOLET NEBULA">
-        <div class="holo t6" style="--c:#a78bfa;--c2:#7c3aed">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="nebula a"></div><div class="nebula b"></div>
-          <div class="t6-layout">
-            <div>
-              <div class="avatar">NK</div>
-              <span class="tag"><i></i> Tín hiệu từ tinh vân · Remote toàn cầu</span>
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">CREATIVE FULL-STACK DEVELOPER</p>
-              <p class="bio">Làm sản phẩm ở giao điểm giữa kỹ thuật và thẩm mỹ: backend vững như đá, giao diện mượt như nhung. Từng đưa 3 sản phẩm từ ý tưởng lên 100k người dùng đầu tiên.</p>
-              <div class="chips"><span class="chip hot">TypeScript</span><span class="chip">Vue / Nuxt</span><span class="chip">Node.js</span><span class="chip">Motion Design</span><span class="chip">Figma → Code</span></div>
-              <div class="t6-stats">
-                <div class="stat"><b>6+</b><span>Năm kinh nghiệm</span></div>
-                <div class="stat"><b>3</b><span>Sản phẩm 100k+ user</span></div>
-                <div class="stat"><b>27</b><span>Khách hàng quốc tế</span></div>
-              </div>
-              <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-                <a class="cta" href="mailto:hello@example.dev">✦ Gửi tín hiệu liên lạc</a>
-              </div>
-            </div>
-            <div>
-              <p class="sec-label">Chòm sao dự án</p>
-              <div class="t6-projects">
-                <div class="proj"><h4>🌌 Aurora Studio — Bộ công cụ thiết kế cộng tác</h4><p>Nền tảng thiết kế realtime cho team 12.000 designer, đồng bộ con trỏ &amp; layer dưới 50ms, xuất bản design token tự động sang code.</p><div class="stack">NUXT · YJS · WEBSOCKET · CANVAS</div></div>
-                <div class="proj"><h4>🎧 Lumen FM — Podcast cá nhân hoá bằng AI</h4><p>Ứng dụng nghe podcast gợi ý theo tâm trạng, 180k lượt tải năm đầu, điểm 4.8★ trên cả hai kho ứng dụng.</p><div class="stack">REACT NATIVE · PYTHON · RECOMMENDER</div></div>
-                <div class="proj"><h4>🛍 Velvet Storefront — Theme TMĐT chuyển đổi cao</h4><p>Bộ theme bán hàng tải trang dưới 0,9s, được 4.200 shop sử dụng, tỉ lệ chốt đơn trung bình tăng 18%.</p><div class="stack">VUE · VITE · TAILWIND · SHOPIFY</div></div>
-              </div>
-            </div>
-          </div>
-          <div class="constel"><span>CHÒM SAO <b>DEV-ORION</b></span><span>TẦN SỐ <b>142.6 MHZ</b></span><span>TRẠNG THÁI <b>ĐANG PHÁT TÍN HIỆU</b></span></div>
-        </div>
-      </article>
-
-      <!-- ============ T7 DEEP SEA SONAR ============ -->
-      <article class="template" data-name="DEEP SEA SONAR">
-        <div class="holo t7" style="--c:#2dd4bf;--c2:#0f766e">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div style="position:relative;z-index:2">
-            <span class="tag"><i></i> Sonar đang quét · Vùng biển dữ liệu sâu</span>
-            <div class="sonar-wrap">
-              <div class="sonar-ring"></div><div class="sonar-ring d1"></div><div class="sonar-ring d2"></div>
-              <div class="sonar-grid"></div>
-              <div class="sonar-sweep"></div>
-              <span class="blip" style="top:38px;right:44px"></span>
-              <span class="blip" style="bottom:30px;left:52px;animation-delay:.7s"></span>
-              <div class="avatar">NK</div>
-            </div>
-            <h2>Nguyễn Minh Khang</h2>
-            <p class="role">Data-Minded Backend Developer</p>
-            <p class="bio">Lặn sâu vào tầng dữ liệu: pipeline, streaming và hệ thống chịu tải. Triết lý “biển sâu, sóng lặng” — hạ tầng càng phức tạp, trải nghiệm người dùng càng phải yên ả.</p>
-            <div class="chips" style="justify-content:center"><span class="chip hot">Python</span><span class="chip">Apache Kafka</span><span class="chip">Spark</span><span class="chip">PostgreSQL</span><span class="chip">Airflow</span><span class="chip">dbt</span></div>
-            <div class="depth">
-              <div class="stat"><span class="mono">ĐỘ SÂU KINH NGHIỆM</span><b>6+ năm</b></div>
-              <div class="stat"><span class="mono">DỮ LIỆU / NGÀY</span><b>1,2 TB</b></div>
-              <div class="stat"><span class="mono">ĐỘ TRỄ PIPELINE</span><b>&lt; 3 giây</b></div>
-              <div class="stat"><span class="mono">NGUỒN DỮ LIỆU</span><b>140+</b></div>
-            </div>
-            <a class="cta" href="mailto:hello@example.dev">📡 Phát tín hiệu liên lạc</a>
-          </div>
-          <div class="t7-projects">
-            <div class="proj"><h4>🌊 Tidal Pipeline</h4><p>Pipeline streaming hợp nhất 140 nguồn dữ liệu về một kho chung, độ trễ đầu-cuối dưới 3 giây cho đội phân tích.</p><div class="stack">KAFKA · SPARK · ICEBERG</div></div>
-            <div class="proj"><h4>🐙 Kraken Monitor</h4><p>Hệ thống cảnh báo bất thường giao dịch theo thời gian thực, phát hiện 98,6% sự cố trước khi khách hàng nhận ra.</p><div class="stack">PYTHON · FLINK · GRAFANA</div></div>
-            <div class="proj"><h4>⚓ Harbor Warehouse</h4><p>Kho dữ liệu cho tập đoàn bán lẻ 900 cửa hàng, chi phí truy vấn giảm 47% sau khi tái mô hình hoá bằng dbt.</p><div class="stack">SNOWFLAKE · DBT · AIRFLOW</div></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============ T8 AMBER FORGE ============ -->
-      <article class="template" data-name="AMBER FORGE">
-        <div class="holo t8" style="--c:#f59e0b;--c2:#b45309">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="t8-head">
-            <div class="stamp">
-              <div class="avatar">NK</div>
-              <div class="mono">ĐÃ KIỂM ĐỊNH<br>SPEC · SHEET · 08</div>
-            </div>
-            <div style="flex:1;min-width:240px">
-              <span class="tag"><i></i> Hồ sơ kỹ thuật · Bản vẽ số 08</span>
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">Platform Engineer · Người rèn hệ thống</p>
-              <p class="bio">Chuyên xây nền móng: CI/CD, hạ tầng đám mây và công cụ cho developer. Quan điểm như thợ rèn — đo kỹ, rèn chắc, bàn giao thứ dùng được mười năm.</p>
-              <div class="chips"><span class="chip hot">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Go</span><span class="chip">AWS / GCP</span><span class="chip">GitHub Actions</span></div>
-            </div>
-          </div>
-          <table class="spec-table">
-            <tr><th>Thông số chính</th><td><b>6+ năm</b> kinh nghiệm · <b>48 dự án</b> đã bàn giao · Uptime hệ thống phụ trách <b>99,98%</b></td></tr>
-            <tr><th>Công trình tiêu biểu</th><td><b>ForgeCI</b> — nền tảng CI nội bộ cho 200 developer, thời gian build giảm từ 24 xuống 6 phút · <b>Anvil Deploy</b> — công cụ triển khai 1 lệnh cho 60 microservices</td></tr>
-            <tr><th>Chứng nhận</th><td>AWS Solutions Architect · CKA Kubernetes · Google Cloud Professional Architect</td></tr>
-            <tr><th>Điều kiện hợp tác</th><td>Remote / Hybrid · Nhận dự án platform &amp; DevOps · Phản hồi trong <b>24 giờ</b> làm việc</td></tr>
-          </table>
-          <div class="t8-stats">
-            <div class="stat"><b>200</b><span>Dev dùng nền tảng</span></div>
-            <div class="stat"><b>-75%</b><span>Thời gian build</span></div>
-            <div class="stat"><b>60</b><span>Microservices</span></div>
-            <div class="stat"><b>3</b><span>Chứng chỉ cloud</span></div>
-          </div>
-          <div style="margin-top:20px;position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap">
-            <a class="cta" href="mailto:hello@example.dev">🔨 Đặt lịch rèn dự án</a>
-            <a class="cta ghost" href="#" onclick="return false">Xem bản vẽ đầy đủ ↓</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============ T9 ICE QUARTZ ============ -->
-      <article class="template active" data-name="ICE QUARTZ">
-        <div class="holo t9" style="--c:#e0f2fe;--c2:#38bdf8">
-          <div class="shard s1"></div><div class="shard s2"></div>
-          <div class="t9-layout">
-            <div class="avatar">ND</div>
-            <span class="tag"><i></i> Backend Developer · Hồ sơ dự án</span>
-            <h2>Vy Nhật Duy</h2>
-            <p class="role">Backend Developer · .NET &amp; System Architecture</p>
-            <p class="bio">Tập trung phát triển hệ thống backend và nền tảng phần mềm với .NET, Clean Architecture, Domain-Driven Design và kiến trúc hướng dịch vụ. Có kinh nghiệm thiết kế API, cơ sở dữ liệu, xử lý nghiệp vụ, tích hợp các dịch vụ hạ tầng và triển khai ứng dụng bằng Docker/Docker Compose. Quan tâm đến tính maintainable, khả năng mở rộng, độ tin cậy và quy trình kiểm thử – triển khai thực tế.</p>
-            <div class="chips" style="justify-content:center"><span class="chip hot">.NET / C#</span><span class="chip">Clean Architecture / DDD</span><span class="chip">Microservices / REST API</span><span class="chip">MySQL / Redis</span><span class="chip">Docker / Docker Compose</span></div>
-            <div class="t9-stats">
-              <div class="stat"><b>.NET 8/9</b><span>Nền tảng phát triển chính</span></div>
-              <div class="stat"><b>13</b><span>Service trong hệ thống B2C</span></div>
-              <div class="stat"><b>15</b><span>Module trong nền tảng LMS</span></div>
-              <div class="stat"><b>20</b><span>Người chơi mỗi trận game MOBA BR</span></div>
-            </div>
-            <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap">
-              <span class="cta" style="cursor:default">Liên hệ hợp tác</span>
-              <span class="mono" style="font-size:11.5px;color:var(--muted);letter-spacing:.16em">ĐỊA ĐIỂM · VIỆT NAM</span>
-            </div>
-          </div>
-          <div class="t9-projects">
-            <div class="proj"><h4>🎓 LMS – Learning Management System</h4><p>Nền tảng quản lý học tập xây dựng theo kiến trúc Modular Monolith trên .NET 9. Hệ thống được chia thành 15 module nghiệp vụ, sử dụng Clean Architecture, hợp đồng Contracts giữa các module, MySQL/SQLite và định hướng triển khai bằng Docker.</p><div class="stack">.NET 9 · C# · BLAZOR · MYSQL · DOCKER</div></div>
-            <div class="proj"><h4>🛒 Salamass – B2C E-commerce Platform</h4><p>Hệ thống thương mại điện tử theo kiến trúc microservices với 13 service bao gồm API Gateway, Auth, User, Product, Order, Payment, Shipment và các dịch vụ hỗ trợ. Thiết kế theo Clean Architecture và DDD, sử dụng YARP Gateway, Redis, MySQL, Docker; có các luồng nghiệp vụ đơn hàng, thanh toán, vận chuyển và xử lý sự cố.</p><div class="stack">.NET 8 · MICROSERVICES · YARP · MYSQL · REDIS · DOCKER</div></div>
-            <div class="proj"><h4>🎮 Hybrid Battle Royale MOBA</h4><p>Thiết kế gameplay và kiến trúc cho game mobile kết hợp MOBA với Battle Royale. Định hướng trận đấu 20 người, hỗ trợ Solo và Squad, chiến đấu hybrid, trang bị ghép từ mảnh nguyên liệu, khu vực tài nguyên và cơ chế hồi sinh/thoát giao tranh đã được xác lập ở mức gameplay baseline.</p><div class="stack">GAME DESIGN · UNITY (ĐỊNH HƯỚNG) · GAMEPLAY ARCHITECTURE · MULTIPLAYER DESIGN</div></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- ============ T10 RETRO ARCADE ============ -->
-      <article class="template" data-name="RETRO ARCADE">
-        <div class="holo t10" style="--c:#f472b6;--c2:#db2777">
-          <div class="crt"></div>
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="t10-head"><span>▶ 1UP · Player: Dev</span><span>Credit: ∞</span><span>Hi-Score Portfolio</span></div>
-          <div class="t10-main">
-            <div class="pixel-av">NK</div>
-            <div>
-              <h2>Nguyễn Minh Khang</h2>
-              <p class="role">&gt; INSERT COIN: GAME &amp; INTERACTIVE DEVELOPER_</p>
-              <p class="bio">Biến trình duyệt thành máy game: WebGL, vật lý và tương tác thời gian thực. 6 năm “cày level” qua 48 dự án — từ mini-game viral đến nền tảng game học tập cho 1 triệu học sinh.</p>
-              <div class="chips"><span class="chip hot">Three.js / WebGL</span><span class="chip">TypeScript</span><span class="chip">Phaser</span><span class="chip">Node.js</span><span class="chip">WebAudio</span></div>
-            </div>
-          </div>
-          <div class="scorebar">
-            <div class="score"><span class="mono">SCORE · DỰ ÁN</span><b>48</b></div>
-            <div class="score"><span class="mono">LEVEL · KINH NGHIỆM</span><b>LV.6+</b></div>
-            <div class="score"><span class="mono">COMBO · COMMIT</span><b>12.400</b></div>
-            <div class="score"><span class="mono">TROPHY · GIẢI THƯỞNG</span><b>×17</b></div>
-          </div>
-          <p class="sec-label" style="margin-top:22px;position:relative;z-index:2">Nhiệm vụ đã hoàn thành</p>
-          <div class="quest">
-            <div class="quest-row"><span class="q">QUEST 01</span><div><h4>🕹 Pixel Kingdom — Game nhập vai học lịch sử</h4><p>1 triệu học sinh sử dụng trong chương trình học tập qua game của 3 tỉnh.</p></div><span class="xp">+9.800 XP</span></div>
-            <div class="quest-row"><span class="q">QUEST 02</span><div><h4>🏎 Turbo Drift Web — Đua xe 3D trên trình duyệt</h4><p>60fps ổn định trên mobile, 2,5 triệu lượt chơi, lọt top game web của tháng.</p></div><span class="xp">+8.500 XP</span></div>
-            <div class="quest-row"><span class="q">QUEST 03</span><div><h4>🧩 PuzzleVerse — Nền tảng puzzle cộng đồng</h4><p>Người chơi tự tạo màn và chia sẻ, 40k màn do cộng đồng đóng góp trong 6 tháng.</p></div><span class="xp">+7.200 XP</span></div>
-          </div>
-          <div style="margin-top:22px;position:relative;z-index:2;text-align:center"><a class="cta" href="mailto:hello@example.dev">▶ Press Start — Thuê tôi</a></div>
-        </div>
-      </article>
-
+      </div>
     </div>
 
-    <div class="beam" id="beam"></div>
-    <div class="projector"><div class="base"></div><div class="lbl">Holo Projector · Unit 10</div></div>
+    <div class="beam"></div>
+    <div class="projector"><div class="base"></div><div class="lbl">Holo Projector · Ice Quartz</div></div>
   </main>
 
-  <!-- HOW TO USE -->
-  <section class="howto">
-    <div><div class="n">BƯỚC 01</div><h3>Chọn phong cách</h3><p>10 mẫu = 10 cá tính: kỹ thuật (Cyber Deck, Matrix Grid), vũ trụ &amp; dữ liệu (Orbital HUD, Violet Nebula, Deep Sea Sonar), chuyên nghiệp (Solar Prism, Amber Forge, Ice Quartz), bùng nổ sáng tạo (Crimson Core, Retro Arcade).</p></div>
-    <div><div class="n">BƯỚC 02</div><h3>Thay nội dung của bạn</h3><p>Mọi mẫu đang dùng chung hồ sơ mẫu “Nguyễn Minh Khang” (riêng từng mẫu nghiêng về một thế mạnh khác nhau). Đưa mình tên, chức danh, kỹ năng và 3 dự án thật — mình thay vào mẫu bạn chọn.</p></div>
-    <div><div class="n">BƯỚC 03</div><h3>Xuất bản &amp; chia sẻ</h3><p>Mẫu chốt sẽ thành trang portfolio riêng để gửi nhà tuyển dụng hoặc gắn vào CV, LinkedIn, GitHub profile.</p></div>
-  </section>
+  <div class="options">
+    <button class="opt" id="scanToggle" aria-pressed="true">▦ Quét sáng: Bật</button>
+    <button class="opt" id="tiltToggle" aria-pressed="true">◈ Nghiêng 3D: Bật</button>
+  </div>
 
   <footer>
-    HOLO-PORTFOLIO SYSTEM v1.1 · 10 TEMPLATES · HOLO-09 LÀ HỒ SƠ THẬT CỦA VY NHẬT DUY · CÁC MẪU KHÁC LÀ DỮ LIỆU MINH HOẠ<br>
-    Nói “chọn mẫu số …” để mình tuỳ biến sâu mẫu đó theo hồ sơ thật của bạn.
+    VY NHẬT DUY · BACKEND DEVELOPER — .NET &amp; SYSTEM ARCHITECTURE · VIỆT NAM
   </footer>
 </div>
 
 <script>
 (function(){
-  var templates = Array.prototype.slice.call(document.querySelectorAll('.template'));
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var names = templates.map(function(t){return t.getAttribute('data-name');});
-  var beams = ['rgba(34,211,238,.22)','rgba(125,211,252,.22)','rgba(52,211,153,.22)','rgba(251,191,36,.22)','rgba(251,113,133,.22)','rgba(167,139,250,.22)','rgba(45,212,191,.22)','rgba(245,158,11,.22)','rgba(224,242,254,.22)','rgba(244,114,182,.22)'];
-  var cur = 0, tiltOn = true;
-
+  var tiltOn = true;
   var shell = document.getElementById('shell');
-  var beam = document.getElementById('beam');
-  var curNo = document.getElementById('curNo');
-  var curName = document.getElementById('curName');
-
-  function show(i){
-    cur = (i + templates.length) % templates.length;
-    templates.forEach(function(t,k){ t.classList.toggle('active', k===cur); });
-    tabs.forEach(function(t,k){ t.classList.toggle('active', k===cur); t.setAttribute('aria-selected', k===cur ? 'true':'false'); });
-    curNo.textContent = ('0'+(cur+1)).slice(-2);
-    curName.textContent = names[cur];
-    beam.style.setProperty('--beam', beams[cur]);
-    beam.style.background = 'linear-gradient(180deg, transparent, ' + beams[cur] + ')';
-    if(cur===0) startTyping();
-  }
-  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(parseInt(t.getAttribute('data-go'),10)); }); });
-  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur-1); });
-  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur+1); });
-  document.addEventListener('keydown', function(e){
-    if(e.key==='ArrowRight') show(cur+1);
-    if(e.key==='ArrowLeft') show(cur-1);
-  });
+  var frame = document.getElementById('holoFrame');
 
   /* toggles */
   var scanBtn = document.getElementById('scanToggle');
@@ -774,7 +175,7 @@ const users = await db.users
     var on = scanBtn.getAttribute('aria-pressed')!=='true';
     scanBtn.setAttribute('aria-pressed', on);
     scanBtn.textContent = on ? '▦ Quét sáng: Bật' : '▦ Quét sáng: Tắt';
-    document.querySelectorAll('.holo').forEach(function(h){ h.classList.toggle('no-scan', !on); });
+    frame.classList.toggle('no-scan', !on);
   });
   var tiltBtn = document.getElementById('tiltToggle');
   tiltBtn.addEventListener('click', function(){
@@ -794,40 +195,6 @@ const users = await db.users
     shell.style.transform = 'rotateY(' + (x*5).toFixed(2) + 'deg) rotateX(' + (-y*5).toFixed(2) + 'deg)';
   });
   stage.addEventListener('mouseleave', function(){ shell.style.transform=''; });
-
-  /* terminal typing for T1 */
-  var lines = [
-    '<span class="cm"># hồ sơ developer — bản hologram</span>',
-    '<span class="k">const</span> dev = {',
-    '  name: <span class="s">"Nguyễn Minh Khang"</span>,',
-    '  role: <span class="s">"Senior Full-Stack Developer"</span>,',
-    '  stack: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Go"</span>],',
-    '  focus: <span class="s">"hiệu năng & trải nghiệm"</span>',
-    '};',
-    '',
-    '<span class="f">dev.ship()</span> <span class="cm">// → 48 dự án, 0 hối tiếc</span>',
-    '<span class="cm">$ status: open_to_work ✓</span>'
-  ];
-  var termBody = document.getElementById('termBody');
-  var typeTimer = null;
-  function startTyping(){
-    if(typeTimer) clearInterval(typeTimer);
-    var full = lines.join('\n');
-    /* strip tags to count plain steps, then reveal by slicing source safely per line */
-    var li = 0, shown = '';
-    termBody.innerHTML = '<span class="cursor"></span>';
-    typeTimer = setInterval(function(){
-      if(li >= lines.length){
-        termBody.innerHTML = shown + '\n<span class="cursor"></span>';
-        clearInterval(typeTimer); typeTimer = null; return;
-      }
-      shown += (li>0 ? '\n' : '') + lines[li];
-      li++;
-      termBody.innerHTML = shown + '\n<span class="cursor"></span>';
-    }, 210);
-  }
-  startTyping();
-  show(8);
 })();
 </script>
 </body>
