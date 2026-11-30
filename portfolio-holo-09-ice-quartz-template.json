@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "template_id": "HOLO-09",
+    "template_name": "Ice Quartz",
+    "template_style": "Pha lê băng trắng xanh, tối giản và sang trọng",
+    "version": "1.0",
+    "nganh": "Lập trình viên / Developer",
+    "huong_dan": [
+      "Đây là file mẫu của portfolio HOLO-09 Ice Quartz. Bạn chỉ cần thay nội dung mẫu bên dưới bằng thông tin thật của mình, giữ nguyên tên các trường (key).",
+      "Các giá trị hiện tại là dữ liệu mẫu đang hiển thị trên mẫu số 9 (hồ sơ mẫu Nguyễn Minh Khang) để bạn thấy đúng định dạng cần điền.",
+      "Trường nào không dùng, để chuỗi rỗng \"\" hoặc xóa cả dòng của trường đó.",
+      "Mảng skills: giữ tối đa 5 kỹ năng như mẫu; kỹ năng đầu tiên có \"noi_bat\": true sẽ được làm nổi bật.",
+      "Mảng stats: giữ đúng 4 chỉ số như mẫu.",
+      "Mảng projects: giữ đúng 3 dự án như mẫu; mỗi dự án gồm icon, ten, mo_ta và cong_nghe (danh sách công nghệ).",
+      "Điền xong, gửi lại file này để mình thay vào mẫu HOLO-09 và xuất bản portfolio thật cho bạn."
+    ]
+  },
+  "theme": {
+    "mau_chinh": "#e0f2fe",
+    "mau_phu": "#38bdf8",
+    "ghi_chu": "Màu mặc định của mẫu Ice Quartz. Có thể để nguyên."
+  },
+  "profile": {
+    "trang_thai": "Hồ sơ tinh thể · Đã xác thực",
+    "avatar_chu_cai": "NK",
+    "avatar_url": "",
+    "ho_ten": "Nguyễn Minh Khang",
+    "chuc_danh": "Frontend Architect · Tối giản & chính xác",
+    "gioi_thieu": "Theo đuổi giao diện trong suốt như pha lê: nhanh, rõ và không một chi tiết thừa. Xây design system và frontend cho các sản phẩm tài chính nơi độ tin cậy là tất cả.",
+    "email": "hello@example.dev",
+    "nut_lien_he": {
+      "nhan": "Liên hệ hợp tác",
+      "lien_ket": "mailto:hello@example.dev"
+    }
+  },
+  "skills": [
+    {
+      "ten": "React / Next.js",
+      "noi_bat": true
+    },
+    {
+      "ten": "Design System",
+      "noi_bat": false
+    },
+    {
+      "ten": "TypeScript",
+      "noi_bat": false
+    },
+    {
+      "ten": "Accessibility",
+      "noi_bat": false
+    },
+    {
+      "ten": "Web Performance",
+      "noi_bat": false
+    }
+  ],
+  "stats": [
+    {
+      "gia_tri": "98+",
+      "nhan": "Điểm Lighthouse TB"
+    },
+    {
+      "gia_tri": "120+",
+      "nhan": "Component hệ thống"
+    },
+    {
+      "gia_tri": "6+",
+      "nhan": "Năm kinh nghiệm"
+    },
+    {
+      "gia_tri": "AA",
+      "nhan": "Chuẩn truy cập WCAG"
+    }
+  ],
+  "projects": [
+    {
+      "icon": "💎",
+      "ten": "Crystal UI Kit",
+      "mo_ta": "Design system 120+ component dùng chung cho 6 sản phẩm fintech, thời gian dựng màn hình mới giảm 55%.",
+      "cong_nghe": [
+        "REACT",
+        "STORYBOOK",
+        "RADIX"
+      ],
+      "lien_ket": ""
+    },
+    {
+      "icon": "🏦",
+      "ten": "FrostBank App",
+      "mo_ta": "Ứng dụng ngân hàng số đạt 98 điểm Lighthouse, mở app trong 0,8 giây trên máy Android tầm trung.",
+      "cong_nghe": [
+        "NEXT.JS",
+        "PWA",
+        "TYPESCRIPT"
+      ],
+      "lien_ket": ""
+    },
+    {
+      "icon": "📈",
+      "ten": "ClearChart",
+      "mo_ta": "Thư viện biểu đồ tài chính render 500k điểm dữ liệu vẫn mượt 60fps nhờ canvas và downsampling thông minh.",
+      "cong_nghe": [
+        "CANVAS",
+        "D3",
+        "WORKER"
+      ],
+      "lien_ket": ""
+    }
+  ],
+  "links_tuy_chon": {
+    "github": "",
+    "linkedin": "",
+    "website": "",
+    "dia_diem": "",
+    "ghi_chu": "Phần tùy chọn, không hiển thị mặc định trên mẫu HOLO-09. Điền nếu bạn muốn mình gắn thêm vào bản portfolio thật."
+  }
+}
